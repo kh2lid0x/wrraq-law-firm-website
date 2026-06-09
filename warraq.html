@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wrraq Law Firm — Legal &amp; Advisory · Riyadh</title>
+<meta name="description" content="Wrraq Law Firm is a Riyadh-based litigation and advisory firm with 35+ years of experience, representing government bodies and leading businesses across the Kingdom of Saudi Arabia." />
+<meta name="theme-color" content="#0f1629" />
+<link rel="icon" href="assets/warraq-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Naskh+Arabic:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a1018;
+    --bg-soft: #0f1629;
+    --surface: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(104, 171, 179, 0.22);
+    --text: #eef4f5;
+    --muted: #93a5aa;
+    --faint: #5f7178;
+    --accent: #2f9aa6;
+    --accent-2: #68abb3;
+    --accent-soft: #b4d5d9;
+    --glow: rgba(40, 135, 147, 0.38);
+    --max: 1180px;
+    --radius: 18px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ambient background glow */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(620px circle at 18% -5%, rgba(40, 135, 147, 0.20), transparent 60%),
+      radial-gradient(560px circle at 92% 8%, rgba(104, 171, 179, 0.10), transparent 55%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  section { position: relative; z-index: 1; }
+
+  a { color: inherit; text-decoration: none; }
+  .ar { font-family: 'Noto Naskh Arabic', serif; }
+
+  .serif { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; }
+  .grad-text {
+    background: linear-gradient(100deg, #fff 0%, var(--accent-2) 55%, var(--accent-soft) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* ---------- Nav ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(14px);
+    background: rgba(10, 16, 24, 0.6);
+    border-bottom: 1px solid transparent;
+    transition: border-color .3s, background .3s;
+  }
+  header.scrolled { border-color: var(--border); background: rgba(10,16,24,.88); }
+  nav { display: flex; align-items: center; justify-content: space-between; height: 74px; }
+  .logo { display: flex; align-items: center; gap: 12px; }
+  .logo img { height: 34px; width: auto; display: block; filter: drop-shadow(0 0 14px rgba(40,135,147,.45)); }
+  .logo .word { display: flex; flex-direction: column; line-height: 1.05; }
+  .logo .word .en { font-weight: 600; letter-spacing: .2em; font-size: .82rem; }
+  .logo .word .sub { font-size: .82rem; color: var(--accent-2); margin-top: 2px; }
+  .nav-links { display: flex; gap: 32px; align-items: center; }
+  .nav-links a { color: var(--muted); font-size: .92rem; transition: color .2s; }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    padding: 9px 18px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--accent), #1f7d88);
+    color: #f4fbfb !important;
+    font-weight: 600; font-size: .9rem;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 26px var(--glow); }
+  .menu-btn { display: none; background: none; border: 0; color: var(--text); font-size: 1.4rem; cursor: pointer; }
+
+  /* ---------- Background image helper ---------- */
+  .bg-img { position: relative; isolation: isolate; }
+  .bg-img::after {
+    content: ""; position: absolute; inset: 0; z-index: -2;
+    background-size: cover; background-position: center;
+    background-image: var(--img);
+  }
+  .bg-img::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: var(--overlay, linear-gradient(180deg, rgba(10,16,24,.72), rgba(10,16,24,.92)));
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 120px 0 96px; text-align: center;
+    --img: url("https://commons.wikimedia.org/wiki/Special:FilePath/King%20Abdullah%20Financial%20District%20184713.jpg?width=1920");
+    --overlay: linear-gradient(180deg, rgba(10,16,24,.90) 0%, rgba(10,16,24,.80) 42%, rgba(10,16,24,.88) 74%, rgba(10,16,24,.99) 100%);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 15px; border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    font-size: .82rem; color: var(--muted);
+    margin-bottom: 30px;
+  }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 10px var(--accent-2); }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6.2vw, 4.8rem);
+    line-height: 1.06; letter-spacing: -.03em; font-weight: 600;
+    margin: 0 auto 26px; max-width: 18ch;
+  }
+  .hero p.lead {
+    font-size: clamp(1.05rem, 1.6vw, 1.26rem);
+    color: var(--muted); max-width: 60ch; margin: 0 auto 38px;
+  }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 9px;
+    padding: 14px 26px; border-radius: 999px;
+    font-weight: 600; font-size: .98rem;
+    transition: transform .2s, box-shadow .2s, background .2s, border-color .2s;
+    cursor: pointer; border: 1px solid transparent;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--accent), #1f7d88);
+    color: #f4fbfb;
+    box-shadow: 0 10px 34px var(--glow);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 16px 44px var(--glow); }
+  .btn-ghost { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+  .btn-ghost:hover { transform: translateY(-2px); border-color: var(--accent-2); }
+
+  .logos {
+    margin-top: 72px;
+    display: flex; flex-wrap: wrap; gap: 14px 44px; justify-content: center; align-items: center;
+  }
+  .logos span:first-child { width: 100%; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); margin-bottom: 6px; }
+  .logos .client { color: var(--muted); font-weight: 600; font-size: 1rem; opacity: .72; letter-spacing: .02em; transition: opacity .2s; }
+  .logos .client:hover { opacity: 1; }
+
+  /* ---------- Section heading ---------- */
+  .eyebrow { font-size: .8rem; letter-spacing: .16em; text-transform: uppercase; color: var(--accent-2); font-weight: 600; }
+  .sec-head { max-width: 660px; margin-bottom: 56px; }
+  .sec-head.center { margin-left: auto; margin-right: auto; text-align: center; }
+  .sec-head h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); line-height: 1.1; letter-spacing: -.025em; font-weight: 600; margin: 16px 0 14px; }
+  .sec-head p { color: var(--muted); font-size: 1.06rem; }
+
+  section.pad { padding: 100px 0; }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: center; }
+  .about-grid h2 { font-size: clamp(1.9rem, 3.4vw, 2.7rem); letter-spacing: -.025em; line-height: 1.12; font-weight: 600; margin: 14px 0 18px; }
+  .about-grid p { color: var(--muted); margin-bottom: 16px; }
+  .about-card { border: 1px solid var(--border); border-radius: 22px; padding: 34px;
+    background: linear-gradient(180deg, rgba(40,135,147,.10), rgba(255,255,255,.01)); }
+  .about-card .founder { font-size: 1.1rem; color: var(--text); font-weight: 600; }
+  .about-card .founder span { display: block; color: var(--accent-2); font-size: .9rem; font-weight: 500; margin-top: 4px; }
+  .about-card hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+  .about-card .mini { display: flex; gap: 26px; flex-wrap: wrap; }
+  .about-card .mini div .n { font-size: 1.7rem; font-weight: 600; letter-spacing: -.02em; }
+  .about-card .mini div .l { color: var(--muted); font-size: .84rem; }
+
+  /* ---------- Practice areas ---------- */
+  .grid { display: grid; gap: 18px; }
+  .services-grid { grid-template-columns: repeat(3, 1fr); }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    transition: transform .3s, border-color .3s, background .3s;
+    position: relative; overflow: hidden;
+  }
+  .card:hover { transform: translateY(-4px); border-color: var(--border-strong); background: rgba(40,135,147,.06); }
+  .card .ico {
+    width: 46px; height: 46px; border-radius: 12px;
+    display: grid; place-items: center; margin-bottom: 18px;
+    background: linear-gradient(135deg, rgba(40,135,147,.28), rgba(104,171,179,.10));
+    border: 1px solid var(--border-strong);
+    font-size: 1.3rem;
+  }
+  .card h3 { font-size: 1.18rem; font-weight: 600; letter-spacing: -.01em; margin-bottom: 9px; }
+  .card p { color: var(--muted); font-size: .95rem; }
+
+  /* ---------- Stats ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+    border: 1px solid var(--border); border-radius: 22px; padding: 44px 30px;
+    background: linear-gradient(180deg, rgba(40,135,147,.08), rgba(255,255,255,.01)); }
+  .stat { text-align: center; }
+  .stat .num { font-size: clamp(2.1rem, 4vw, 3rem); font-weight: 600; letter-spacing: -.03em; }
+  .stat .lbl { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+
+  /* ---------- Clients ---------- */
+  .client-wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .chip {
+    background: #fff; border-radius: 14px; height: 112px;
+    display: grid; place-items: center; padding: 18px 22px;
+    border: 1px solid var(--border);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .chip img {
+    max-height: 56px; max-width: 100%; width: auto; object-fit: contain;
+    filter: grayscale(1); opacity: .72;
+    transition: filter .25s ease, opacity .25s ease;
+  }
+  .chip:hover { transform: translateY(-4px); box-shadow: 0 16px 36px rgba(0,0,0,.42); }
+  .chip:hover img { filter: grayscale(0); opacity: 1; }
+
+  /* ---------- Expertise tiles ---------- */
+  .work-grid { grid-template-columns: repeat(2, 1fr); }
+  .work {
+    border-radius: var(--radius); overflow: hidden; position: relative;
+    border: 1px solid var(--border); min-height: 250px;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 30px; transition: transform .3s, border-color .3s;
+  }
+  .work:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+  .work::before { content:""; position:absolute; inset:0; z-index:0; opacity:.92; transition: opacity .3s; }
+  .work:hover::before { opacity: 1; }
+  .work.w1::before { background: radial-gradient(120% 120% at 20% 10%, #134e58, #0a1820 70%); }
+  .work.w2::before { background: radial-gradient(120% 120% at 80% 10%, #1c5f63, #08151a 70%); }
+  .work.w3::before { background: radial-gradient(120% 120% at 30% 90%, #154a55, #0a161c 70%); }
+  .work.w4::before { background: radial-gradient(120% 120% at 70% 90%, #1d5a5f, #081417 70%); }
+  .work > * { position: relative; z-index: 1; }
+  .work .tag { font-size: .76rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-soft); margin-bottom: 8px; }
+  .work h3 { font-size: 1.4rem; font-weight: 600; letter-spacing: -.02em; }
+  .work .meta { color: rgba(255,255,255,.68); font-size: .92rem; margin-top: 8px; }
+
+  /* ---------- Partners ---------- */
+  .team-grid { grid-template-columns: repeat(4, 1fr); }
+  .person { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); transition: transform .3s, border-color .3s; }
+  .person:hover { transform: translateY(-4px); border-color: var(--border-strong); }
+  .person .photo { height: 150px; position: relative; }
+  .person.p1 .photo { background: radial-gradient(120% 120% at 30% 20%, #1c5f63, #0c1820); }
+  .person.p2 .photo { background: radial-gradient(120% 120% at 70% 20%, #16505a, #0a141c); }
+  .person.p3 .photo { background: radial-gradient(120% 120% at 50% 20%, #1d5a5f, #0b121a); }
+  .person.p4 .photo { background: radial-gradient(120% 120% at 40% 20%, #134e58, #0a151c); }
+  .person .photo .initials { position: absolute; inset: 0; display: grid; place-items: center; font-family: 'Instrument Serif', serif; font-size: 2.6rem; color: rgba(255,255,255,.88); }
+  .person .info { padding: 18px 20px 22px; }
+  .person .info h4 { font-size: 1.04rem; font-weight: 600; }
+  .person .info .role { color: var(--accent-2); font-size: .82rem; margin: 3px 0 10px; }
+  .person .info p { color: var(--muted); font-size: .86rem; }
+
+  /* ---------- Process ---------- */
+  .process-grid { grid-template-columns: repeat(4, 1fr); }
+  .step { padding: 26px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
+  .step .n { font-family: 'Instrument Serif', serif; font-size: 2.4rem; color: var(--accent-2); line-height: 1; }
+  .step h4 { font-size: 1.1rem; margin: 12px 0 8px; font-weight: 600; }
+  .step p { color: var(--muted); font-size: .92rem; }
+
+  /* ---------- Quote ---------- */
+  .quote { text-align: center; max-width: 860px; margin: 0 auto; }
+  .quote blockquote { font-size: clamp(1.45rem, 2.9vw, 2.2rem); line-height: 1.34; letter-spacing: -.02em; font-weight: 500; }
+  .quote .mark { font-family: 'Instrument Serif', serif; font-size: 3.4rem; color: var(--accent); line-height: 0; display: block; margin-bottom: 26px; }
+  .quote .who { margin-top: 28px; color: var(--muted); }
+  .quote .who strong { color: var(--text); font-weight: 600; }
+
+  /* ---------- CTA ---------- */
+  .cta-band {
+    border: 1px solid var(--border-strong); border-radius: 26px;
+    padding: 64px 40px; text-align: center; position: relative; overflow: hidden;
+  }
+  .cta-band h2 { font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: -.03em; font-weight: 600; line-height: 1.08; margin-bottom: 16px; }
+  .cta-band p { color: var(--muted); max-width: 54ch; margin: 0 auto 34px; font-size: 1.06rem; }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--border); padding: 60px 0 40px; margin-top: 100px; }
+  .foot-top { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; margin-bottom: 46px; }
+  .foot-brand { max-width: 340px; }
+  .foot-brand p { color: var(--muted); font-size: .94rem; margin-top: 16px; }
+  .foot-cols { display: flex; gap: 64px; flex-wrap: wrap; }
+  .foot-col h5 { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--faint); margin-bottom: 16px; }
+  .foot-col a { display: block; color: var(--muted); font-size: .94rem; margin-bottom: 11px; transition: color .2s; }
+  .foot-col a:hover { color: var(--text); }
+  .foot-bot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+    border-top: 1px solid var(--border); padding-top: 26px; color: var(--faint); font-size: .88rem; }
+  .foot-bot .socials { display: flex; gap: 18px; }
+  .foot-bot .socials a:hover { color: var(--text); }
+  .disclaimer { color: var(--faint); font-size: .8rem; margin-top: 14px; max-width: 72ch; }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    .about-grid { grid-template-columns: 1fr; gap: 34px; }
+    .team-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 900px) {
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .process-grid { grid-template-columns: 1fr 1fr; }
+    .stats { grid-template-columns: 1fr 1fr; gap: 30px 18px; }
+    .client-wall { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (max-width: 680px) {
+    .nav-links { display: none; }
+    .menu-btn { display: block; }
+    .logo .word .en { font-size: .76rem; }
+    .services-grid, .work-grid, .process-grid, .team-grid { grid-template-columns: 1fr; }
+    .client-wall { grid-template-columns: repeat(2, 1fr); }
+    .hero { padding: 64px 0 60px; }
+    section.pad { padding: 70px 0; }
+    .cta-band { padding: 48px 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap">
+    <nav>
+      <a class="logo" href="#top">
+        <img src="assets/warraq-mark.png" alt="Wrraq Law Firm" />
+        <span class="word"><span class="en">WRRAQ LAW FIRM</span><span class="sub ar">ورّاق للمحاماة والاستشارات القانونية</span></span>
+      </a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#practice">Practice Areas</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#clients">Clients</a>
+        <a href="#partners">Partners</a>
+        <a class="nav-cta" href="#contact">Request a consultation</a>
+      </div>
+      <button class="menu-btn" aria-label="Menu">☰</button>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero bg-img">
+    <div class="wrap">
+      <span class="badge reveal"><span class="dot"></span> Trusted legal counsel in the Kingdom for 35+ years</span>
+      <h1 class="reveal">Decisive <span class="serif grad-text">legal counsel</span> for the Kingdom's most important matters</h1>
+      <p class="lead reveal">Wrraq Law Firm is a Riyadh-based litigation and advisory firm representing government bodies and leading businesses across Saudi Arabia — in litigation, corporate, and regulatory matters, in both Arabic and English.</p>
+      <div class="cta-row reveal">
+        <a class="btn btn-primary" href="#contact">Request a consultation →</a>
+        <a class="btn btn-ghost" href="#practice">Our practice areas</a>
+      </div>
+
+      <div class="logos reveal">
+        <span>Serving public &amp; private sectors</span>
+        <span class="client">Government</span>
+        <span class="client">Banking &amp; Finance</span>
+        <span class="client">Energy</span>
+        <span class="client">Real Estate</span>
+        <span class="client">Insurance</span>
+        <span class="client">Investment</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="pad" id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="reveal">
+          <span class="eyebrow">About the Firm</span>
+          <h2>Three decades shaping law and advising the Kingdom's leaders</h2>
+          <p>Wrraq Law Firm was founded by <strong>Mohammed Al-Nafee</strong> — a former Minister of State, head of the Supreme Committee, and head of the Supervisory &amp; Investigation Authority. From those foundations the firm has grown into a respected practice serving prestigious government and private-sector clients.</p>
+          <p>We contribute effectively to providing consultations, representing clients, and drafting laws and regulations to enhance the legal role of many sectors — building long-term relationships that support the Kingdom's <strong>Vision 2030</strong>.</p>
+        </div>
+        <div class="about-card reveal">
+          <div class="founder">Founded by Mohammed Al-Nafee<span>Former Minister of State · Kingdom of Saudi Arabia</span></div>
+          <hr />
+          <div class="mini">
+            <div><div class="n grad-text">SAR&nbsp;1B+</div><div class="l">Disputes litigated</div></div>
+            <div><div class="n grad-text">30+ yrs</div><div class="l">In litigation</div></div>
+            <div><div class="n grad-text">AR / EN</div><div class="l">Bilingual practice</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRACTICE AREAS -->
+  <section class="pad" id="practice">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Practice Areas</span>
+        <h2>Full-service counsel, from the boardroom to the courtroom</h2>
+        <p>Senior lawyers advising on the matters that define your organization — across regulatory, commercial, and criminal law.</p>
+      </div>
+      <div class="grid services-grid">
+        <div class="card reveal"><div class="ico">§</div><h3>Legal Consultations</h3><p>Advisory, contract drafting and review, and memoranda of understanding for private and government sectors.</p></div>
+        <div class="card reveal"><div class="ico">▦</div><h3>Corporate Law</h3><p>Formation, governance, mergers &amp; acquisitions, and the structuring of complex commercial transactions.</p></div>
+        <div class="card reveal"><div class="ico">⚖</div><h3>Litigation</h3><p>Representation before all courts in administrative, commercial, and company-law disputes.</p></div>
+        <div class="card reveal"><div class="ico">⛨</div><h3>Criminal Law</h3><p>Defense and counsel in criminal matters, including white-collar crime and economic sanctions.</p></div>
+        <div class="card reveal"><div class="ico">⌂</div><h3>Real Estate</h3><p>Acquisitions, development, construction, and land-use matters for owners and investors.</p></div>
+        <div class="card reveal"><div class="ico">⚒</div><h3>Labor Law</h3><p>Workplace compliance, executive agreements, and resolution of employment disputes.</p></div>
+        <div class="card reveal"><div class="ico">◎</div><h3>Intellectual Property</h3><p>Trademark registration, licensing, technology transfer, and protection against unfair competition.</p></div>
+        <div class="card reveal"><div class="ico">◷</div><h3>Insolvency</h3><p>Restructuring, bankruptcy, and creditor–debtor matters under the Kingdom's insolvency framework.</p></div>
+        <div class="card reveal"><div class="ico">✎</div><h3>Legislation &amp; Drafting</h3><p>Preparing regulatory frameworks and internal regulations for businesses and government bodies.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section>
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><div class="num grad-text">35+</div><div class="lbl">Years in practice</div></div>
+        <div class="stat"><div class="num grad-text">SAR 1B+</div><div class="lbl">In disputes litigated</div></div>
+        <div class="stat"><div class="num grad-text">9</div><div class="lbl">Practice areas</div></div>
+        <div class="stat"><div class="num grad-text">2030</div><div class="lbl">Aligned with the Vision</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENTS -->
+  <section class="pad" id="clients">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="eyebrow">Our Clients</span>
+        <h2>Trusted by leading organizations across the Kingdom</h2>
+        <p>From government ministries and banks to global brands, our clients rely on us for counsel that matters.</p>
+      </div>
+      <div class="client-wall reveal">
+        <div class="chip"><img src="assets/logos/logo_00.png" alt="Arab National Bank (anb)" /></div>
+        <div class="chip"><img src="assets/logos/logo_04.png" alt="Tenaris" /></div>
+        <div class="chip"><img src="assets/logos/logo_08.png" alt="KPMG" /></div>
+        <div class="chip"><img src="assets/logos/logo_12.png" alt="Ministry of Investment" /></div>
+        <div class="chip"><img src="assets/logos/logo_01.png" alt="stc" /></div>
+        <div class="chip"><img src="assets/logos/logo_05.png" alt="mobily" /></div>
+        <div class="chip"><img src="assets/logos/logo_09.png" alt="G4S" /></div>
+        <div class="chip"><img src="assets/logos/logo_13.png" alt="The Saudi Investment Bank" /></div>
+        <div class="chip"><img src="assets/logos/logo_02.png" alt="BIAC" /></div>
+        <div class="chip"><img src="assets/logos/logo_06.png" alt="ICAS World" /></div>
+        <div class="chip"><img src="assets/logos/logo_10.png" alt="Century 21" /></div>
+        <div class="chip"><img src="assets/logos/logo_14.png" alt="Environment Fund" /></div>
+        <div class="chip"><img src="assets/logos/logo_03.png" alt="British Embassy Riyadh" /></div>
+        <div class="chip"><img src="assets/logos/logo_07.png" alt="Gulf International Bank (GIB)" /></div>
+        <div class="chip"><img src="assets/logos/logo_11.png" alt="Al Muhaidib" /></div>
+        <div class="chip"><img src="assets/logos/logo_15.png" alt="Mohammad Al Habib Holding" /></div>
+        <div class="chip"><img src="assets/logos/logo_16.png" alt="Almodarra Land &amp; Agricultural Company" /></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERTISE -->
+  <section class="pad bg-img" id="expertise" style='--img:url("https://commons.wikimedia.org/wiki/Special:FilePath/Riyadh%20Skyline.jpg?width=1920"); --overlay:linear-gradient(180deg, rgba(10,16,24,.97), rgba(10,16,24,.72) 45%, rgba(10,16,24,.84) 70%, rgba(10,16,24,.98));'>
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Sectors &amp; Experience</span>
+        <h2>Deep expertise across the Kingdom's key sectors</h2>
+        <p>Our team has advised on landmark matters spanning finance, energy, technology, and beyond.</p>
+      </div>
+      <div class="grid work-grid">
+        <div class="work w1 reveal">
+          <span class="tag">Investment &amp; Energy</span>
+          <h3>Investment Funds &amp; Renewable Energy</h3>
+          <p class="meta">Structuring private equity, venture, and special-purpose funds, and advising on acquisitions and capital structure for local and international institutions.</p>
+        </div>
+        <div class="work w2 reveal">
+          <span class="tag">Banking &amp; Finance</span>
+          <h3>Banking, Finance &amp; Restructuring</h3>
+          <p class="meta">Instructed by domestic and foreign banks and borrowers on credit operations, financial restructuring, and syndicated facilities.</p>
+        </div>
+        <div class="work w3 reveal">
+          <span class="tag">Insurance &amp; Technology</span>
+          <h3>Insurance, Reinsurance &amp; IP</h3>
+          <p class="meta">Advising insurers and distributors, and protecting clients' rights in trademark, design, and copyright disputes and registrations.</p>
+        </div>
+        <div class="work w4 reveal">
+          <span class="tag">Disputes</span>
+          <h3>Administrative &amp; Company-Law Litigation</h3>
+          <p class="meta">Over 30 years of litigation, with cases worth more than one billion riyals in administrative and corporate disputes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTNERS -->
+  <section class="pad" id="partners">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="eyebrow">Our Partners</span>
+        <h2>Senior counsel with national standing</h2>
+        <p>Former senior officials, prosecutors, and scholars — the partner you meet is the partner on your matter.</p>
+      </div>
+      <div class="grid team-grid">
+        <div class="person p1 reveal">
+          <div class="photo"><span class="initials serif">SK</span></div>
+          <div class="info">
+            <h4>Salah Al-Kethami</h4>
+            <div class="role">Managing Partner</div>
+            <p>30+ years' experience. LL.B., King Saud University (1987); Master's in Criminal Justice, Naif Academy. Led regulatory drafting in banking, civil, and criminal law.</p>
+          </div>
+        </div>
+        <div class="person p2 reveal">
+          <div class="photo"><span class="initials serif">AS</span></div>
+          <div class="info">
+            <h4>Dr. Abdulwahab Al-Sudairy</h4>
+            <div class="role">Partner</div>
+            <p>Former Deputy Attorney General and Ministry of Interior consultant. PhD in Security Sciences, Naif University (2008). Drafted regulations across the Kingdom.</p>
+          </div>
+        </div>
+        <div class="person p3 reveal">
+          <div class="photo"><span class="initials serif">AO</span></div>
+          <div class="info">
+            <h4>Abdulmajeed Al-Omar</h4>
+            <div class="role">Partner</div>
+            <p>Former Head of Investigation &amp; Prosecution Circuit, Public Prosecution. Attorney and legal consultant across criminal and civil domains.</p>
+          </div>
+        </div>
+        <div class="person p4 reveal">
+          <div class="photo"><span class="initials serif">AQ</span></div>
+          <div class="info">
+            <h4>Abdulelah Alqabbaa</h4>
+            <div class="role">Partner</div>
+            <p>LL.B., King Saud University (2009); LL.M. in Banking, Corporate &amp; Finance, Fordham Law, New York. Litigation, corporate governance, and labor law.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="pad" id="process">
+    <div class="wrap">
+      <div class="sec-head center reveal">
+        <span class="eyebrow">How We Work</span>
+        <h2>A clear path from first consultation to resolution</h2>
+        <p>Straight answers, predictable communication, and a strategy you understand at every stage.</p>
+      </div>
+      <div class="grid process-grid">
+        <div class="step reveal"><div class="n">01</div><h4>Consult</h4><p>A confidential review of your matter, objectives, and the options available.</p></div>
+        <div class="step reveal"><div class="n">02</div><h4>Strategy</h4><p>A tailored legal plan with clear milestones, timelines, and scope.</p></div>
+        <div class="step reveal"><div class="n">03</div><h4>Advocate</h4><p>Rigorous representation in consultation, drafting, or before the courts.</p></div>
+        <div class="step reveal"><div class="n">04</div><h4>Resolve</h4><p>We pursue the strongest outcome and protect your interests to the end.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="pad">
+    <div class="wrap">
+      <div class="quote reveal">
+        <span class="mark">“</span>
+        <blockquote>We affirm our commitment to channel the power of our capabilities and our partners to provide the best services to you — and to build a long-term relationship that achieves the Kingdom's Vision 2030.</blockquote>
+        <p class="who"><strong>Salah Al-Kathami</strong> · Managing Partner, Wrraq Law Firm</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="pad" id="contact">
+    <div class="wrap">
+      <div class="cta-band bg-img reveal" style='--img:url("https://commons.wikimedia.org/wiki/Special:FilePath/Riyadh%20at%20night.jpg?width=1600"); --overlay:radial-gradient(80% 140% at 50% 0%, rgba(40,135,147,.30), transparent 55%), linear-gradient(180deg, rgba(10,16,24,.90), rgba(10,16,24,.82) 45%, rgba(10,16,24,.93));'>
+        <h2>Speak with our legal team</h2>
+        <p>Tell us about your matter in confidence. We respond to every inquiry within one business day.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="tel:+966114786991">Call +966 11 478 6991 →</a>
+          <a class="btn btn-ghost" href="mailto:info@wrraq.sa">info@wrraq.sa</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="logo" href="#top">
+          <img src="assets/warraq-mark.png" alt="Wrraq Law Firm" />
+          <span class="word"><span class="en">WRRAQ LAW FIRM</span><span class="sub ar">ورّاق للمحاماة</span></span>
+        </a>
+        <p>A Riyadh-based litigation and advisory firm with over three decades of experience serving the Kingdom's government and private sectors.</p>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col">
+          <h5>Firm</h5>
+          <a href="#about">About</a>
+          <a href="#practice">Practice Areas</a>
+          <a href="#expertise">Expertise</a>
+          <a href="#partners">Partners</a>
+        </div>
+        <div class="foot-col">
+          <h5>Practice</h5>
+          <a href="#practice">Litigation</a>
+          <a href="#practice">Corporate &amp; M&amp;A</a>
+          <a href="#practice">Criminal Law</a>
+          <a href="#practice">Legislation</a>
+        </div>
+        <div class="foot-col">
+          <h5>Get in touch</h5>
+          <a href="mailto:info@wrraq.sa">info@wrraq.sa</a>
+          <a href="tel:+966114786991">+966 11 478 6991</a>
+          <a href="https://wrraq.sa">wrraq.sa</a>
+          <a href="#">Al Olaya, Riyadh, Saudi Arabia</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <div>
+        <span>© 2026 Wrraq Law Firm. All rights reserved.</span>
+        <p class="disclaimer">The information on this website is provided for general purposes only and does not constitute legal advice. Contacting the firm does not create an attorney–client relationship.</p>
+      </div>
+      <div class="socials">
+        <a href="#">LinkedIn</a>
+        <a href="#">X</a>
+        <a href="https://wrraq.sa">Website</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav border on scroll
+  const header = document.getElementById('header');
+  const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 12);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 6 * 60) + 'ms';
+    io.observe(el);
+  });
+</script>
+</body>
+</html>
